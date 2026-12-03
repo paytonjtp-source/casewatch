@@ -232,6 +232,14 @@ def build():
 <li style="display:list-item;padding:0;border:0">See where information comes from, with source labels and links</li>
 <li style="display:list-item;padding:0;border:0">{"Get email updates about new tools" if CFG["signup"] == "open" else "Get email updates about new tools, by invitation"}</li></ul>
 <p>Whether you are at a large agency or a small department with a limited budget, the goal is to make OSINT tools easier to discover and evaluate.</p>
+<h2 style="margin-top:18px">How information is gathered</h2>
+<p>OSINT Casewatch is a directory. It does not track phones, scrape social media or collect information about any person.</p>
+<h3>Where listings come from</h3>
+<ul class="plain"><li>A daily automated check of GitHub for new releases of selected tools and for new, related projects</li><li>Weekly AI-assisted web research for phone and social media tools</li><li>Vendor websites, code repositories, news and research reports</li></ul>
+<p>New finds are reviewed by the site's maintainer before they are added. Descriptions may be drafted with AI assistance.</p>
+<h3>Source labels</h3>
+<ul class="plain"><li><strong>Official source:</strong> taken from the provider's or publisher's own page or repository</li><li><strong>Vendor claim:</strong> the company's own description of its product, not independently confirmed</li><li><strong>Third-party report:</strong> from news, research or another outside source</li><li><strong>Reviewed by maintainer:</strong> approved through the site's review queue</li></ul>
+<p>"Last checked" is the date a source for the listing was last looked at. It does not mean the tool was tested. Prices and features can change, so confirm them with the provider.</p>
 <h2 style="margin-top:18px">Please note</h2>
 <p>Casewatch is independently run and is not an official government or law enforcement website. A listing is not an endorsement, and not every entry has been tested or verified. Some tools are limited to vetted or authorized users. Before using any tool, confirm your legal authority, agency policy, platform terms and the accuracy of results.</p></section>
 <section id="subscribe" style="margin-top:24px" hidden><h2>Get new tools by email</h2>{signup}{privacy}</section>
