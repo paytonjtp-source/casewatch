@@ -1,7 +1,43 @@
 [
-  {"section": "tool", "date": "", "dateLabel": "", "name": "Penlink Webloc", "pricing": "Paid", "category": "Phone location tracking", "basis": "Third-party report", "url": "https://citizenlab.ca/research/analysis-of-penlinks-ad-based-geolocation-surveillance-tech/", "live": "Yes", "summary": "Phone location tracking built on app and advertising data, separately licensed alongside Tangles. Citizen Lab (April 2026) reports use by US agencies including ICE and raises serious privacy and oversight concerns; Penlink says data providers obtain consent. Get legal review and any required warrant before use.", "emailed": true},
- {"section": "tool", "date": "", "dateLabel": "", "name": "Zignal Labs", "pricing": "Paid", "category": "Social media monitoring", "basis": "Third-party report", "url": "https://truthout.org/articles/ice-just-spent-millions-on-a-social-media-surveillance-ai-program/", "live": "Yes", "summary": "Social media monitoring platform reported licensed to ICE Homeland Security Investigations under a USD 5.7 million, five-year contract through Carahsoft.", "emailed": true},
- {"section": "tool", "date": "2026-11-16", "dateLabel": "Announced", "name": "Seerist", "pricing": "Paid", "category": "Social media intelligence", "basis": "Vendor claim", "url": "https://www.financialcontent.com/article/gnwcq-2026-11-16-seerist-awarded-position-on-fbi-specialized-osint-tools-idiq-for-terrorism-related-information", "live": "", "summary": "Announced a position on the FBI Specialized OSINT Tools multiple-award contract, which supports the FBI Social Media Program. An award position does not show how much the tool is used.", "emailed": true},
+ {
+  "section": "tool",
+  "date": "",
+  "dateLabel": "",
+  "name": "Penlink Webloc",
+  "pricing": "Paid",
+  "category": "Phone location tracking",
+  "basis": "Third-party report",
+  "url": "https://citizenlab.ca/research/analysis-of-penlinks-ad-based-geolocation-surveillance-tech/",
+  "live": "Yes",
+  "summary": "Phone location tracking built on app and advertising data, separately licensed alongside Tangles. Citizen Lab (April 2026) reports use by US agencies including ICE and raises serious privacy and oversight concerns; Penlink says data providers obtain consent. Get legal review and any required warrant before use.",
+  "emailed": true
+ },
+ {
+  "section": "tool",
+  "date": "",
+  "dateLabel": "",
+  "name": "Zignal Labs",
+  "pricing": "Paid",
+  "category": "Social media monitoring",
+  "basis": "Third-party report",
+  "url": "https://truthout.org/articles/ice-just-spent-millions-on-a-social-media-surveillance-ai-program/",
+  "live": "Yes",
+  "summary": "Social media monitoring platform reported licensed to ICE Homeland Security Investigations under a USD 5.7 million, five-year contract through Carahsoft.",
+  "emailed": true
+ },
+ {
+  "section": "tool",
+  "date": "2026-11-16",
+  "dateLabel": "Announced",
+  "name": "Seerist",
+  "pricing": "Paid",
+  "category": "Social media intelligence",
+  "basis": "Vendor claim",
+  "url": "https://www.financialcontent.com/article/gnwcq-2026-11-16-seerist-awarded-position-on-fbi-specialized-osint-tools-idiq-for-terrorism-related-information",
+  "live": "",
+  "summary": "Announced a position on the FBI Specialized OSINT Tools multiple-award contract, which supports the FBI Social Media Program. An award position does not show how much the tool is used.",
+  "emailed": true
+ },
  {
   "section": "tool",
   "name": "Whooster",
