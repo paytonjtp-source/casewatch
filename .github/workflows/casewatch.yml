@@ -1,0 +1,61 @@
+name: Casewatch
+on:
+  schedule:
+    - cron: "17 11 * * *"   # daily, 11:17 UTC
+  issues:
+    types: [labeled]
+  workflow_dispatch:
+  push:
+    branches: [main]
+concurrency:
+  group: casewatch
+  cancel-in-progress: false
+jobs:
+  update:
+    if: github.event_name != 'issues' || github.event.label.name == 'approved'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      issues: write
+    env:
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Find new tools
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        run: python casewatch.py discover
+      - name: Publish approved tools
+        run: |
+          python casewatch.py publish
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/tools.json
+          git diff --cached --quiet || (git commit -m "Publish approved tools" && git push)
+      - name: Email subscribers
+        env:
+          BUTTONDOWN_API_KEY: ${{ secrets.BUTTONDOWN_API_KEY }}
+        run: |
+          python casewatch.py email
+          git add data/tools.json
+          git diff --cached --quiet || (git commit -m "Mark tools as emailed" && git push)
+      - name: Close finished reviews
+        run: python casewatch.py close
+      - name: Build site
+        run: python casewatch.py build
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+  deploy:
+    needs: update
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
