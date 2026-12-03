@@ -1,0 +1,200 @@
+{
+ "Whooster": {
+  "checked": "2026-12-03",
+  "focus": "phone social",
+  "price": "Price on request; free trial advertised",
+  "collects": "Phone and identity data, social media searches, public and private records",
+  "access": "Law enforcement, government and private investigators; eligibility rules not stated"
+ },
+ "LexisNexis Accurint for Law Enforcement": {
+  "checked": "2026-12-03",
+  "focus": "phone",
+  "basis": "Vendor claim",
+  "url": "https://www.prnewswire.com/news-releases/three-ways-the-lexisnexis-accurint-for-law-enforcement-real-time-phones-search-helps-law-enforcement-protect-communities-300617564.html",
+  "summary": "In a 2018 press release, the vendor described a real-time phone search with over one billion phone records, identity matching, associate discovery and batch processing. The current product page could not be opened, so confirm today's features with the vendor.",
+  "price": "Not confirmed",
+  "collects": "Phone records and associates (vendor release, 2018)",
+  "access": "Law enforcement product; current requirements not checked"
+ },
+ "Thomson Reuters CLEAR": {
+  "checked": "2026-12-03",
+  "basis": "Vendor claim",
+  "url": "https://legal.thomsonreuters.com/en/c/clear/law-enforcement",
+  "summary": "Vendor describes public and proprietary records, license plate detections, incarceration and arrest booking records, associate analytics and alerts. Access is limited to authorized, vetted professionals. Price not listed."
+ },
+ "Tracers": {
+  "checked": "2026-12-03",
+  "focus": "phone",
+  "basis": "Vendor claim",
+  "summary": "Vendor describes public and private records including phones, addresses, criminal and asset records, with batch and API search. It says qualifying law enforcement agencies without other investigative data can receive a free account. Prices not listed.",
+  "price": "Price on request; free account for some qualifying agencies",
+  "collects": "Phones, emails, address history, relatives and associates, criminal and asset records",
+  "access": "Public safety agencies of all sizes"
+ },
+ "Skopenow": {
+  "checked": "2026-12-03",
+  "basis": "Vendor claim",
+  "summary": "Vendor describes analysis of internet data to gather evidence and map connections between people, organizations and assets, plus a Grid product for threat alerts. Trial or demo on request; price not listed."
+ },
+ "TransUnion TLOxp": {
+  "checked": "2026-12-03"
+ },
+ "Penlink Webloc": {
+  "checked": "2026-12-03",
+  "price": "Price not published; separate license",
+  "collects": "Location history from app and advertising data",
+  "access": "Government customers; criteria not published"
+ },
+ "OSINT Industries": {
+  "checked": "2026-12-03",
+  "price": "Free law enforcement access with 30 credits a month; paid plans reported from GBP 19 a month",
+  "collects": "Accounts linked to an email, phone number or username",
+  "access": "Police and law enforcement; vendor sets verification"
+ },
+ "UserSearch": {
+  "checked": "2026-12-03",
+  "focus": "phone social",
+  "basis": "Vendor claim",
+  "pricing": "Paid",
+  "summary": "Vendor describes 18 search types including phones, usernames, emails and images, with case management. It says law enforcement and government users should email to confirm eligibility and terms, and that free access is not offered. A third-party listing shows Premium at USD 18.97 a month.",
+  "price": "USD 18.97 a month (third-party listing)",
+  "collects": "Phones, usernames, emails, domains, names, images",
+  "access": "Law enforcement should email the vendor to confirm eligibility"
+ },
+ "Opsis OSINT": {
+  "checked": "2026-12-03",
+  "basis": "Vendor claim",
+  "summary": "Searches by email, username or domain for linked accounts, with links to sources. Paid plans from USD 14.99 a month for 25 searches; some free lookup tools. A matching username alone does not prove two accounts belong to one person.",
+  "price": "From USD 14.99 a month; some free lookups",
+  "collects": "Accounts and profile details linked to an email, username or domain",
+  "access": "Online sign-up"
+ },
+ "tme-s": {
+  "checked": "2026-12-03",
+  "basis": "Official source",
+  "summary": "Free MIT-licensed script that reads posts from public Telegram channels through the web preview, with no account or API key. No private channels, groups, comments or media files.",
+  "price": "Free",
+  "collects": "Public Telegram channel posts, links, dates and view counts",
+  "access": "Open source; anyone"
+ },
+ "Maigret 0.6.6": {
+  "checked": "2026-12-03",
+  "price": "Free",
+  "collects": "Profile pages found for a username",
+  "access": "Open source; anyone"
+ },
+ "Sherlock 0.16.2": {
+  "checked": "2026-12-03",
+  "price": "Free",
+  "collects": "Accounts matching a username across 400+ sites",
+  "access": "Open source; anyone"
+ },
+ "4CAT 1.57": {
+  "checked": "2026-12-03",
+  "price": "Free; you pay any hosting",
+  "collects": "Datasets from Telegram, Bluesky, TikTok and others, plus imported captures",
+  "access": "Open source; needs technical setup"
+ },
+ "ShadowDragon Horizon": {
+  "checked": "2026-12-03",
+  "price": "Price on request",
+  "collects": "Identity search, link analysis and monitoring",
+  "access": "Not stated on the page checked"
+ },
+ "ShadowDragon Horizon Monitor": {
+  "checked": "2026-12-03",
+  "price": "Price on request",
+  "collects": "Changes and new mentions for identities, keywords and topics in public sources",
+  "access": "Contact vendor; law enforcement is a listed use"
+ },
+ "PenLink Tangles": {
+  "checked": "2026-12-03",
+  "price": "Price on request",
+  "collects": "Open, deep and dark web data with alerts",
+  "access": "Contact vendor; law enforcement is a listed use"
+ },
+ "Fivecast ONYX": {
+  "checked": "2026-12-03",
+  "price": "Price on request",
+  "collects": "News, social media, dark web and more; keeps deleted data",
+  "access": "Contact vendor; law enforcement is a listed segment"
+ },
+ "Maltego Monitor": {
+  "checked": "2026-12-03",
+  "price": "Price on request",
+  "collects": "Social media, news and live blogs",
+  "access": "Contact vendor"
+ },
+ "Zignal Labs": {
+  "checked": "2026-12-03",
+  "price": "Reported USD 5.7 million, five-year ICE contract; no list price",
+  "collects": "Social media monitoring",
+  "access": "Reported government licensing"
+ },
+ "Seerist": {
+  "checked": "2026-12-03",
+  "price": "No list price",
+  "collects": "Public and commercially available information",
+  "access": "Holds a position on an FBI contract; other access not stated"
+ },
+ "Historical Satellite Viewer": {
+  "checked": "2026-12-03",
+  "basis": "Official source",
+  "summary": "Free, open-source viewer for comparing dated satellite and aerial imagery from several archives, with 3D terrain."
+ },
+ "OSINT Toolkit": {
+  "checked": "2026-12-03",
+  "basis": "Official source",
+  "summary": "Self-hosted workspace that saves lookups into investigations with notes and reports. Includes username, email, phone and Telegram modules; some need API keys. No licence was visible, so check before use."
+ },
+ "FreezeRadar": {
+  "checked": "2026-12-03",
+  "basis": "Vendor claim",
+  "pricing": "Freemium",
+  "summary": "Screens crypto wallets against sanctions lists and issuer freeze events. Free tier with 5 scans a day; paid plans from USD 4.90 a month."
+ },
+ "Web Resource Ledger": {
+  "checked": "2026-12-03",
+  "basis": "Vendor claim",
+  "pricing": "Freemium",
+  "summary": "Captures web pages with screenshot, HTML, hashes, signature and timestamp. First 200 captures a month free, then charged per capture. Test against your evidence rules before relying on it."
+ },
+ "OpenCheck": {
+  "checked": "2026-12-03",
+  "basis": "Vendor claim",
+  "summary": "Free, open-source tool showing who owns and controls a company, using open registers linked by Legal Entity Identifier."
+ },
+ "airplanes.live": {
+  "checked": "2026-12-03",
+  "basis": "Official source",
+  "summary": "Community-run live aircraft map built from volunteer ADS-B receivers. The pages checked did not state terms for official use, so confirm them first."
+ },
+ "Bellingcat Online Investigation Toolkit": {
+  "checked": "2026-12-03"
+ },
+ "Chatrie v. United States": {
+  "checked": "2026-12-03"
+ },
+ "theHarvester 4.11.1": {
+  "checked": "2026-12-03"
+ },
+ "Hunchly": {
+  "checked": "2026-12-03"
+ },
+ "Maltego": {
+  "checked": "2026-12-03"
+ },
+ "Shodan": {
+  "checked": "2026-12-03"
+ },
+ "SpiderFoot (open source)": {
+  "checked": "2026-12-03"
+ },
+ "OpenOSINT 2.38.2": {
+  "checked": "2026-12-03"
+ },
+ "USDT Checker": {
+  "hide": true,
+  "note": "Hidden Dec 3, 2026: appears in a ScamSniffer blocklist issue and the site could not be checked."
+ }
+}
