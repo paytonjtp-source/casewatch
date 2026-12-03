@@ -131,8 +131,12 @@ def focus(t):
 
 def build():
     e = lambda v: html.escape(str(v or ""), quote=True)
-    rows = []
+    rows, seen = [], set()
     for t in sorted(load(), key=lambda t: t.get("date") or "", reverse=True):
+        key = str(t.get("name", "")).strip().lower()
+        if key in seen:
+            continue  # show each tool once, even if it was pasted twice
+        seen.add(key)
         link = f'<a href="{e(t["url"])}" rel="noopener noreferrer">Open source page</a>' if str(t.get("url", "")).startswith("https://") else ""
         live = "<span>Live collection</span>" if t.get("live") == "Yes" else ""
         rows.append(f'<li data-section="{e(t["section"])}" data-live="{e(t.get("live"))}" data-focus="{focus(t)}"><div class="when">{e(t.get("dateLabel") or "Established")}<br>{e(t.get("date"))}</div>'
@@ -146,17 +150,22 @@ def build():
     else:
         signup = f'<p>Email alerts are by invitation. Ask {e(CFG["contact"])} to add you.</p>'
     css = open("style.css").read()
+    views = [("focus", "Phone and social"), ("phone", "Phone"), ("social", "Social media"), ("live", "Live collection"),
+             ("", "All"), ("tool", "Tools"), ("case", "Investigations"), ("legal", "Legal")]
+    buttons = "".join(f'<button type="button" data-view="{v}">{label}</button>' for v, label in views)
     page = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>OSINT Casewatch</title><style>{css}</style></head><body><main>
 <header><h1>OSINT Casewatch</h1><p>Phone tracking and social media collection tools for law enforcement.</p>
 <p class="muted">A listing is not an endorsement. Confirm legal authority, agency policy, platform terms, data handling and accuracy before use.</p>{signup}</header>
-<div class="row"><select id="view" aria-label="View"><option value="focus">Phone and social media</option><option value="phone">Phone tracking and lookup</option><option value="social">Social media</option><option value="live">Live collection</option><option value="">Everything</option><option value="tool">Tools</option><option value="case">Investigations</option><option value="legal">Legal</option></select>
-<input id="q" type="search" placeholder="Search" aria-label="Search"></div>
+<div class="row" role="group" aria-label="View">{buttons}</div>
+<div class="row" style="margin-top:8px"><input id="q" type="search" placeholder="Search name, category or description" aria-label="Search"></div>
 <p id="count" class="muted"></p><ol>{''.join(rows)}</ol></main>
 <script>
-const v=document.getElementById("view"),q=document.getElementById("q"),li=[...document.querySelectorAll("li")];
-function f(){{let n=0;for(const x of li){{const ok=(!v.value||(v.value==="focus"?x.dataset.focus!=="":v.value==="phone"||v.value==="social"?x.dataset.focus.includes(v.value):v.value==="live"?x.dataset.live==="Yes":x.dataset.section===v.value))&&x.textContent.toLowerCase().includes(q.value.toLowerCase());x.hidden=!ok;if(ok)n++}}document.getElementById("count").textContent=n+" entries"}}
-v.onchange=f;q.oninput=f;f();
+const btns=[...document.querySelectorAll("button[data-view]")],q=document.getElementById("q"),li=[...document.querySelectorAll("li")];
+let view="focus";
+function f(){{let n=0;for(const x of li){{const d=x.dataset;const inView=!view||(view==="focus"?d.focus!=="":view==="phone"||view==="social"?d.focus.includes(view):view==="live"?d.live==="Yes":d.section===view);const ok=inView&&x.textContent.toLowerCase().includes(q.value.toLowerCase());x.hidden=!ok;if(ok)n++}}
+for(const b of btns)b.setAttribute("aria-pressed",b.dataset.view===view);document.getElementById("count").textContent=n+" of "+li.length+" entries, newest first"}}
+for(const b of btns)b.onclick=()=>{{view=b.dataset.view;f()}};q.oninput=f;f();
 </script></body></html>"""
     os.makedirs("site", exist_ok=True)
     open("site/index.html", "w").write(page)
