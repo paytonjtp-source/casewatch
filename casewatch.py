@@ -147,25 +147,27 @@ def build():
     user = CFG["buttondown_username"].strip()
     if CFG["signup"] == "open" and user:
         signup = (f'<form class="row" style="display:flex" method="post" action="https://buttondown.com/api/emails/embed-subscribe/{e(urllib.parse.quote(user))}">'
-                  '<label>Email me new tools<input type="email" name="email" required></label>'
+                  '<label>Your email address<input type="email" name="email" required></label>'
                   '<input type="hidden" name="embed" value="1"><button class="primary">Subscribe</button></form>')
     else:
         signup = f'<p>Email alerts are by invitation. Ask {e(CFG["contact"])} to add you.</p>'
     css = open("style.css").read()
     views = [("focus", "Phone and social"), ("phone", "Phone"), ("social", "Social media"), ("live", "Live collection"),
-             ("", "All"), ("tool", "Tools"), ("legal", "Legal")]
+             ("", "All"), ("tool", "Tools"), ("legal", "Legal"), ("subscribe", "Subscribe")]
     buttons = "".join(f'<button type="button" data-view="{v}">{label}</button>' for v, label in views)
     page = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>OSINT Casewatch</title><style>{css}</style></head><body><main>
 <header style="position:relative;min-height:clamp(76px,18vw,160px)"><svg viewBox="0 0 64 64" role="img" aria-label="Casewatch logo" style="position:absolute;top:0;right:0;width:clamp(76px,18vw,160px);height:auto;color:var(--fg);pointer-events:none;user-select:none" fill="none" stroke="currentColor" stroke-linecap="round"><circle cx="27" cy="27" r="23" stroke-width="3.5"/><circle cx="27" cy="27" r="18.5" stroke-width="1"/><path d="M44 44 59 59" stroke-width="7"/><circle cx="27" cy="35" r="2.5" fill="currentColor" stroke="none"/><path d="M21.5 29.5a8 8 0 0 1 11 0M17.5 24.5a14 14 0 0 1 19 0M14.5 19.5a19 19 0 0 1 8-5" stroke-width="2.5"/></svg><h1 style="padding-right:clamp(88px,20vw,180px)">OSINT Casewatch</h1><p style="padding-right:clamp(88px,20vw,180px)">Phone tracking and social media collection tools for law enforcement, with related legal developments.</p>
-<p class="muted" style="padding-right:clamp(0px,20vw,180px)">A listing is not an endorsement. Confirm legal authority, agency policy, platform terms, data handling and accuracy before use.</p>{signup}</header>
+<p class="muted" style="padding-right:clamp(0px,20vw,180px)">A listing is not an endorsement. Confirm legal authority, agency policy, platform terms, data handling and accuracy before use.</p></header>
 <div class="row" role="group" aria-label="View">{buttons}</div>
+<section id="subscribe" style="margin-top:24px" hidden><h2>Get new tools by email</h2>{signup}</section>
+<div id="list-area">
 <div class="row" style="margin-top:8px"><input id="q" type="search" placeholder="Search name, category or description" aria-label="Search"></div>
-<p id="count" class="muted"></p><ol>{''.join(rows)}</ol></main>
+<p id="count" class="muted"></p><ol>{''.join(rows)}</ol></div></main>
 <script>
 const btns=[...document.querySelectorAll("button[data-view]")],q=document.getElementById("q"),li=[...document.querySelectorAll("li")];
 let view="focus";
-function f(){{let n=0;for(const x of li){{const d=x.dataset;const inView=!view||(view==="focus"?d.focus!=="":view==="phone"||view==="social"?d.focus.includes(view):view==="live"?d.live==="Yes":d.section===view);const ok=inView&&x.textContent.toLowerCase().includes(q.value.toLowerCase());x.hidden=!ok;if(ok)n++}}
+function f(){{const s=view==="subscribe";document.getElementById("subscribe").hidden=!s;document.getElementById("list-area").hidden=s;let n=0;for(const x of li){{const d=x.dataset;const inView=!view||(view==="focus"?d.focus!=="":view==="phone"||view==="social"?d.focus.includes(view):view==="live"?d.live==="Yes":d.section===view);const ok=inView&&x.textContent.toLowerCase().includes(q.value.toLowerCase());x.hidden=!ok;if(ok)n++}}
 for(const b of btns)b.setAttribute("aria-pressed",b.dataset.view===view);document.getElementById("count").textContent=n+" of "+li.length+" entries, newest first"}}
 for(const b of btns)b.onclick=()=>{{view=b.dataset.view;f()}};q.oninput=f;f();
 </script></body></html>"""
