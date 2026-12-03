@@ -120,13 +120,22 @@ def email():
     for t in new: t["emailed"] = True
     save(items); print(("sent" if send else "drafted"), len(new), "tool(s)")
 
+def focus(t):
+    """phone / social tags, from the category, plus a few tools whose category does not say so."""
+    c = (t.get("category") or "").lower(); n = t.get("name") or ""; tags = []
+    if t.get("section") != "tool": return ""
+    if "phone" in c or n == "Whooster": tags.append("phone")
+    if any(w in c for w in ("social", "telegram", "username")) or n in ("ShadowDragon Horizon Monitor", "PenLink Tangles", "Fivecast ONYX"):
+        tags.append("social")
+    return " ".join(tags)
+
 def build():
     e = lambda v: html.escape(str(v or ""), quote=True)
     rows = []
     for t in sorted(load(), key=lambda t: t.get("date") or "", reverse=True):
         link = f'<a href="{e(t["url"])}" rel="noopener noreferrer">Open source page</a>' if str(t.get("url", "")).startswith("https://") else ""
         live = "<span>Live collection</span>" if t.get("live") == "Yes" else ""
-        rows.append(f'<li data-section="{e(t["section"])}" data-live="{e(t.get("live"))}"><div class="when">{e(t.get("dateLabel") or "Established")}<br>{e(t.get("date"))}</div>'
+        rows.append(f'<li data-section="{e(t["section"])}" data-live="{e(t.get("live"))}" data-focus="{focus(t)}"><div class="when">{e(t.get("dateLabel") or "Established")}<br>{e(t.get("date"))}</div>'
                     f'<div><h2>{e(t["name"])}</h2><div class="tags"><span class="{e(t.get("pricing"))}">{e(t.get("pricing"))}</span>{live}'
                     f'<span class="muted">{e(t.get("category"))}</span><span class="muted">{e(t.get("basis"))}</span></div><p>{e(t["summary"])}</p>{link}</div></li>')
     user = CFG["buttondown_username"].strip()
@@ -139,14 +148,14 @@ def build():
     css = open("style.css").read()
     page = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>OSINT Casewatch</title><style>{css}</style></head><body><main>
-<header><h1>OSINT Casewatch</h1><p>OSINT tools for law enforcement, with a focus on live data collection.</p>
+<header><h1>OSINT Casewatch</h1><p>Phone tracking and social media collection tools for law enforcement.</p>
 <p class="muted">A listing is not an endorsement. Confirm legal authority, agency policy, platform terms, data handling and accuracy before use.</p>{signup}</header>
-<div class="row"><select id="view" aria-label="View"><option value="live">Live collection</option><option value="">Everything</option><option value="tool">Tools</option><option value="case">Investigations</option><option value="legal">Legal</option></select>
+<div class="row"><select id="view" aria-label="View"><option value="focus">Phone and social media</option><option value="phone">Phone tracking and lookup</option><option value="social">Social media</option><option value="live">Live collection</option><option value="">Everything</option><option value="tool">Tools</option><option value="case">Investigations</option><option value="legal">Legal</option></select>
 <input id="q" type="search" placeholder="Search" aria-label="Search"></div>
 <p id="count" class="muted"></p><ol>{''.join(rows)}</ol></main>
 <script>
 const v=document.getElementById("view"),q=document.getElementById("q"),li=[...document.querySelectorAll("li")];
-function f(){{let n=0;for(const x of li){{const ok=(!v.value||(v.value==="live"?x.dataset.live==="Yes":x.dataset.section===v.value))&&x.textContent.toLowerCase().includes(q.value.toLowerCase());x.hidden=!ok;if(ok)n++}}document.getElementById("count").textContent=n+" entries"}}
+function f(){{let n=0;for(const x of li){{const ok=(!v.value||(v.value==="focus"?x.dataset.focus!=="":v.value==="phone"||v.value==="social"?x.dataset.focus.includes(v.value):v.value==="live"?x.dataset.live==="Yes":x.dataset.section===v.value))&&x.textContent.toLowerCase().includes(q.value.toLowerCase());x.hidden=!ok;if(ok)n++}}document.getElementById("count").textContent=n+" entries"}}
 v.onchange=f;q.oninput=f;f();
 </script></body></html>"""
     os.makedirs("site", exist_ok=True)

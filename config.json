@@ -5,8 +5,28 @@
   "contact": "your agency's Casewatch administrator",
   "lookback_days": 14,
   "max_new_per_run": 10,
-  "watch_releases": ["sherlock-project/sherlock", "soxoj/maigret", "laramies/theHarvester", "digitalmethodsinitiative/4cat", "OpenOSINT/OpenOSINT", "smicallef/spiderfoot", "axmaier/tme-s"],
-  "search_queries": ["osint scraper", "osint monitoring", "osint investigation"],
+  "watch_releases": [
+    "sherlock-project/sherlock",
+    "soxoj/maigret",
+    "laramies/theHarvester",
+    "digitalmethodsinitiative/4cat",
+    "OpenOSINT/OpenOSINT",
+    "smicallef/spiderfoot",
+    "axmaier/tme-s"
+  ],
+  "search_queries": [
+    "social media scraper osint",
+    "telegram scraper osint",
+    "phone number osint"
+  ],
   "min_stars": 20,
-  "block_words": ["password dump", "stealer", "private account", "bypass", "doxx"]
+  "block_words": [
+    "password dump",
+    "stealer",
+    "private account",
+    "bypass",
+    "doxx",
+    "stalkerware",
+    "spyware"
+  ]
 }
