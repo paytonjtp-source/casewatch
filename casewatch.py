@@ -134,6 +134,8 @@ def build():
     rows, seen = [], set()
     for t in sorted(load(), key=lambda t: t.get("date") or "", reverse=True):
         key = str(t.get("name", "")).strip().lower()
+        if t.get("section") == "case":
+            continue  # investigations are not shown
         if key in seen:
             continue  # show each tool once, even if it was pasted twice
         seen.add(key)
@@ -151,11 +153,11 @@ def build():
         signup = f'<p>Email alerts are by invitation. Ask {e(CFG["contact"])} to add you.</p>'
     css = open("style.css").read()
     views = [("focus", "Phone and social"), ("phone", "Phone"), ("social", "Social media"), ("live", "Live collection"),
-             ("", "All"), ("tool", "Tools"), ("case", "Investigations"), ("legal", "Legal")]
+             ("", "All"), ("tool", "Tools"), ("legal", "Legal")]
     buttons = "".join(f'<button type="button" data-view="{v}">{label}</button>' for v, label in views)
     page = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>OSINT Casewatch</title><style>{css}</style></head><body><main>
-<header><h1>OSINT Casewatch</h1><p>Phone tracking and social media collection tools for law enforcement.</p>
+<header><h1>OSINT Casewatch</h1><p>Phone tracking and social media collection tools for law enforcement, with related legal developments.</p>
 <p class="muted">A listing is not an endorsement. Confirm legal authority, agency policy, platform terms, data handling and accuracy before use.</p>{signup}</header>
 <div class="row" role="group" aria-label="View">{buttons}</div>
 <div class="row" style="margin-top:8px"><input id="q" type="search" placeholder="Search name, category or description" aria-label="Search"></div>
