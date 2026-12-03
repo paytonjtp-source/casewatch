@@ -1,0 +1,12 @@
+{
+  "signup": "closed",
+  "buttondown_username": "",
+  "email_mode": "draft",
+  "contact": "your agency's Casewatch administrator",
+  "lookback_days": 14,
+  "max_new_per_run": 10,
+  "watch_releases": ["sherlock-project/sherlock", "soxoj/maigret", "laramies/theHarvester", "digitalmethodsinitiative/4cat", "OpenOSINT/OpenOSINT", "smicallef/spiderfoot", "axmaier/tme-s"],
+  "search_queries": ["osint scraper", "osint monitoring", "osint investigation"],
+  "min_stars": 20,
+  "block_words": ["password dump", "stealer", "private account", "bypass", "doxx"]
+}
