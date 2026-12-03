@@ -75,25 +75,29 @@
   "summary": "Free MIT-licensed script that reads posts from public Telegram channels through the web preview, with no account or API key. No private channels, groups, comments or media files.",
   "price": "Free",
   "collects": "Public Telegram channel posts, links, dates and view counts",
-  "access": "Open source; anyone"
+  "access": "Open source; anyone",
+  "script": true
  },
  "Maigret 0.6.6": {
   "checked": "2026-12-03",
   "price": "Free",
   "collects": "Profile pages found for a username",
-  "access": "Open source; anyone"
+  "access": "Open source; anyone",
+  "script": true
  },
  "Sherlock 0.16.2": {
   "checked": "2026-12-03",
   "price": "Free",
   "collects": "Accounts matching a username across 400+ sites",
-  "access": "Open source; anyone"
+  "access": "Open source; anyone",
+  "script": true
  },
  "4CAT 1.57": {
   "checked": "2026-12-03",
   "price": "Free; you pay any hosting",
   "collects": "Datasets from Telegram, Bluesky, TikTok and others, plus imported captures",
-  "access": "Open source; needs technical setup"
+  "access": "Open source; needs technical setup",
+  "script": true
  },
  "ShadowDragon Horizon": {
   "checked": "2026-12-03",
@@ -145,7 +149,8 @@
  "OSINT Toolkit": {
   "checked": "2026-12-03",
   "basis": "Official source",
-  "summary": "Self-hosted workspace that saves lookups into investigations with notes and reports. Includes username, email, phone and Telegram modules; some need API keys. No licence was visible, so check before use."
+  "summary": "Self-hosted workspace that saves lookups into investigations with notes and reports. Includes username, email, phone and Telegram modules; some need API keys. No licence was visible, so check before use.",
+  "script": true
  },
  "FreezeRadar": {
   "checked": "2026-12-03",
@@ -170,13 +175,15 @@
   "summary": "Community-run live aircraft map built from volunteer ADS-B receivers. The pages checked did not state terms for official use, so confirm them first."
  },
  "Bellingcat Online Investigation Toolkit": {
-  "checked": "2026-12-03"
+  "checked": "2026-12-03",
+  "url": "https://bellingcat.gitbook.io/toolkit"
  },
  "Chatrie v. United States": {
   "checked": "2026-12-03"
  },
  "theHarvester 4.11.1": {
-  "checked": "2026-12-03"
+  "checked": "2026-12-03",
+  "script": true
  },
  "Hunchly": {
   "checked": "2026-12-03"
@@ -188,10 +195,12 @@
   "checked": "2026-12-03"
  },
  "SpiderFoot (open source)": {
-  "checked": "2026-12-03"
+  "checked": "2026-12-03",
+  "script": true
  },
  "OpenOSINT 2.38.2": {
-  "checked": "2026-12-03"
+  "checked": "2026-12-03",
+  "script": true
  },
  "USDT Checker": {
   "hide": true,

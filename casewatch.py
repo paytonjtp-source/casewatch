@@ -159,6 +159,11 @@ def day(value):
     except (TypeError, ValueError):
         return ""
 
+def is_script(t):
+    """Install-it-yourself code. A "script" value wins; otherwise a GitHub or GitLab link counts."""
+    if "script" in t: return bool(t["script"])
+    return str(t.get("url", "")).startswith(("https://github.com/", "https://gitlab.com/"))
+
 def build():
     e = lambda v: html.escape(str(v or ""), quote=True)
     rows, seen, compare = [], set(), {"phone": [], "social": []}
@@ -178,7 +183,8 @@ def build():
         checked = day(t.get("checked"))
         legal = legal_note(t)
         legal = f'<p class="legal"><strong>Legal considerations:</strong> {e(legal)}</p>' if legal else ""
-        for kind in tags.split():
+        script = is_script(t)
+        for kind in [] if script else tags.split():
             name = e(t["name"])
             if str(t.get("url", "")).startswith("https://"):
                 name = f'<a href="{e(t["url"])}" rel="noopener noreferrer">{name}</a>'
@@ -188,7 +194,7 @@ def build():
                 f'<td>{e(t.get("basis"))}<br><span class="muted">{checked or "Not yet checked"}</span></td></tr>'))
         link = f'<a href="{e(t["url"])}" rel="noopener noreferrer">Open source page</a>' if str(t.get("url", "")).startswith("https://") else ""
         live = '<span class="live">Live collection</span>' if t.get("live") == "Yes" else ""
-        rows.append(f'<li data-section="{e(t["section"])}" data-live="{e(t.get("live"))}" data-focus="{e(tags)}" data-price="{e(t.get("pricing"))}"><div class="when">{e(t.get("dateLabel") or "Established")}<br>{e(t.get("date"))}</div>'
+        rows.append(f'<li data-section="{e(t["section"])}" data-live="{e(t.get("live"))}" data-focus="{e(tags)}" data-price="{e(t.get("pricing"))}" data-script="{"Yes" if script else ""}"><div class="when">{e(t.get("dateLabel") or "Established")}<br>{e(t.get("date"))}</div>'
                     f'<div><h2>{e(t["name"])}</h2><div class="tags"><span class="pill {e(t.get("pricing"))}">{e(t.get("pricing"))}</span>{live}'
                     f'<span class="muted">{e(t.get("category"))}</span><span class="muted">{e(t.get("basis"))}</span></div><p>{e(t["summary"])}</p>{legal}{link}'
                     f'<p class="checked muted">{"Last checked " + checked if checked else "Not yet checked"}</p></div></li>')
@@ -213,7 +219,7 @@ def build():
     css = open("style.css").read()
     views = [("about", "About"), ("", "All"), ("focus", "Phone and social"), ("phone", "Phone"), ("social", "Social media"),
              ("compare", "Compare"),
-             ("live", "Live collection"), ("tool", "Tools"), ("legal", "Legal"), ("subscribe", "Subscribe")]
+             ("live", "Live collection"), ("tool", "Tools"), ("script", "Install-it-yourself"), ("legal", "Legal"), ("subscribe", "Subscribe")]
     buttons = "".join(f'<button type="button" data-view="{v}">{label}</button>' for v, label in views)
     prices = "".join(f'<button type="button" class="price" data-price="{v}">{label}</button>'
                      for v, label in (("", "Any price"), ("Free", "Free"), ("Freemium", "Freemium"), ("Paid", "Paid")))
@@ -248,12 +254,13 @@ def build():
 <div id="list-area">
 <div class="row" style="margin-top:8px"><input id="q" type="search" placeholder="Search name, category or description" aria-label="Search"></div>
 <div class="row" role="group" aria-label="Price">{prices}</div>
+<p id="script-note" class="muted" hidden>Scripts and software you install and run yourself. They need technical skill. Check the code, licence and agency IT policy before use.</p>
 <p id="count" class="muted"></p><p class="muted">Legal considerations are general reminders, not legal advice.</p><ol>{''.join(rows)}</ol></div></main>
 <script>
 const btns=[...document.querySelectorAll("button[data-view]")],prices=[...document.querySelectorAll("button[data-price]")],q=document.getElementById("q"),li=[...document.querySelectorAll("ol li")];
 let view="focus",price="";
-function f(){{const s=view==="subscribe",a=view==="about",c=view==="compare";document.getElementById("compare").hidden=!c;document.getElementById("subscribe").hidden=!s;document.getElementById("about").hidden=!a;document.getElementById("list-area").hidden=s||a||c;let n=0;for(const x of li){{const d=x.dataset;const inView=!view||(view==="focus"?d.focus!=="":view==="phone"||view==="social"?d.focus.includes(view):view==="live"?d.live==="Yes":d.section===view);const ok=inView&&(!price||d.price===price)&&x.textContent.toLowerCase().includes(q.value.toLowerCase());x.hidden=!ok;if(ok)n++}}
-for(const b of btns)b.setAttribute("aria-pressed",b.dataset.view===view);for(const b of prices)b.setAttribute("aria-pressed",b.dataset.price===price);document.getElementById("count").textContent=n+" of "+li.length+" entries, newest first"}}
+function f(){{const s=view==="subscribe",a=view==="about",c=view==="compare";document.getElementById("compare").hidden=!c;document.getElementById("subscribe").hidden=!s;document.getElementById("about").hidden=!a;document.getElementById("list-area").hidden=s||a||c;let n=0;for(const x of li){{const d=x.dataset;const inView=view==="script"?d.script==="Yes":d.script!=="Yes"&&(!view||(view==="focus"?d.focus!=="":view==="phone"||view==="social"?d.focus.includes(view):view==="live"?d.live==="Yes":d.section===view));const ok=inView&&(!price||d.price===price)&&x.textContent.toLowerCase().includes(q.value.toLowerCase());x.hidden=!ok;if(ok)n++}}
+document.getElementById("script-note").hidden=view!=="script";for(const b of btns)b.setAttribute("aria-pressed",b.dataset.view===view);for(const b of prices)b.setAttribute("aria-pressed",b.dataset.price===price);document.getElementById("count").textContent=n+" of "+li.filter(x=>(x.dataset.script==="Yes")===(view==="script")).length+" entries, newest first"}}
 for(const b of btns)b.onclick=()=>{{view=b.dataset.view;f()}};for(const b of prices)b.onclick=()=>{{price=b.dataset.price;f()}};q.oninput=f;f();
 </script></body></html>"""
     os.makedirs("site", exist_ok=True)
