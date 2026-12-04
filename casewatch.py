@@ -127,6 +127,8 @@ def focus(t):
     if "phone" in c or n == "Whooster": tags.append("phone")
     if any(w in c for w in ("social", "telegram", "username")) or n in ("ShadowDragon Horizon Monitor", "PenLink Tangles", "Fivecast ONYX"):
         tags.append("social")
+    if any(w in c for w in ("reverse image", "image verification", "image forensics", "facial", "photo")):
+        tags.append("image")
     return " ".join(tags)
 
 def details():
@@ -134,11 +136,21 @@ def details():
     if not os.path.exists("details.json"): return {}
     return {k.strip().lower(): v for k, v in json.load(open("details.json")).items()}
 
+def more_tools():
+    """Extra listings kept in more.json. They appear on the site but are not emailed."""
+    return json.load(open("more.json")) if os.path.exists("more.json") else []
+
 def legal_note(t):
     """A general reminder chosen from the category. A "legal" value in details.json replaces it."""
     if t.get("section") != "tool": return ""
     if t.get("legal"): return t["legal"]
     c = (t.get("category") or "").lower()
+    if "facial" in c:
+        return ("Facial recognition is restricted or banned in some places and may require a warrant or written policy. "
+                "Treat a match as a lead to verify, never as identification or probable cause on its own.")
+    if "image" in c and "satellite" not in c:
+        return ("Searching or uploading a photo can send it to a third party. Do not upload images of victims, children or "
+                "sensitive evidence without authorization. Check agency policy and the site's terms.")
     if "location" in c:
         return ("Location data may require a warrant. Chatrie v. United States (2026) held that getting Google Location "
                 "History by geofence warrant was a Fourth Amendment search. Ask counsel how it applies to purchased data.")
@@ -166,9 +178,9 @@ def is_script(t):
 
 def build():
     e = lambda v: html.escape(str(v or ""), quote=True)
-    rows, seen, compare = [], set(), {"phone": [], "social": []}
+    rows, seen, compare = [], set(), {"phone": [], "social": [], "image": []}
     extra = details()
-    for t in sorted(load(), key=lambda t: t.get("date") or "", reverse=True):
+    for t in sorted(load() + more_tools(), key=lambda t: t.get("date") or "", reverse=True):
         key = str(t.get("name", "")).strip().lower()
         if t.get("section") == "case":
             continue  # investigations are not shown
@@ -206,9 +218,9 @@ def build():
     else:
         signup = f'<p>Email alerts are by invitation. Ask {e(CFG["contact"])} to add you.</p>'
     tables = ""
-    for kind, title in (("phone", "Phone tools"), ("social", "Social media tools")):
+    for kind, title in (("phone", "Phone tools"), ("social", "Social media tools"), ("image", "Photo and image tools")):
         body = "".join(row for _, row in sorted(compare[kind]))
-        tables += (f'<h3>{title}</h3><div class="scroll" tabindex="0"><table><thead><tr><th>Tool</th><th>Price</th><th>What it collects</th>'
+        tables += (f'<h3>{title}</h3><div class="scroll" tabindex="0"><table><thead><tr><th>Tool</th><th>Price</th><th>What it finds or collects</th>'
                    f'<th>Who can get access</th><th>Source and last check</th></tr></thead><tbody>{body}</tbody></table></div>')
     privacy = ('<h3>Your privacy</h3><ul class="plain">'
                '<li><strong>What is collected:</strong> your email address. The email service, Buttondown, may also record technical details '
@@ -217,7 +229,7 @@ def build():
                '<li><strong>How to unsubscribe:</strong> use the unsubscribe link at the bottom of any email.</li>'
                '<li><a href="https://buttondown.com/legal/privacy" rel="noopener noreferrer">Buttondown privacy policy</a></li></ul>')
     css = open("style.css").read()
-    views = [("about", "About"), ("", "All"), ("focus", "Phone and social"), ("phone", "Phone"), ("social", "Social media"),
+    views = [("about", "About"), ("", "All"), ("focus", "Phone and social"), ("phone", "Phone"), ("social", "Social media"), ("image", "Photo search"),
              ("compare", "Compare"),
              ("live", "Live collection"), ("tool", "Tools"), ("script", "Install-it-yourself"), ("legal", "Legal"), ("subscribe", "Subscribe")]
     buttons = "".join(f'<button type="button" data-view="{v}">{label}</button>' for v, label in views)
@@ -225,14 +237,14 @@ def build():
                      for v, label in (("", "Any price"), ("Free", "Free"), ("Freemium", "Freemium"), ("Paid", "Paid")))
     page = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>OSINT Casewatch</title><style>{css}</style></head><body><main>
-<header style="min-height:clamp(120px,22vw,200px)"><svg viewBox="0 0 64 64" role="img" aria-label="Casewatch logo" style="position:absolute;top:20px;right:20px;width:clamp(76px,18vw,160px);height:auto;color:#fff;pointer-events:none;user-select:none" fill="none" stroke="currentColor" stroke-linecap="round"><circle cx="27" cy="27" r="23" stroke-width="3.5"/><circle cx="27" cy="27" r="18.5" stroke-width="1"/><path d="M44 44 59 59" stroke-width="7"/><circle cx="27" cy="35" r="2.5" fill="currentColor" stroke="none"/><path d="M21.5 29.5a8 8 0 0 1 11 0M17.5 24.5a14 14 0 0 1 19 0M14.5 19.5a19 19 0 0 1 8-5" stroke-width="2.5"/></svg><h1 style="padding-right:clamp(88px,20vw,180px)">OSINT Casewatch</h1><p style="padding-right:clamp(88px,20vw,180px)">Phone tracking and social media collection tools for law enforcement, with related legal developments.</p>
+<header style="min-height:clamp(120px,22vw,200px)"><svg viewBox="0 0 64 64" role="img" aria-label="Casewatch logo" style="position:absolute;top:20px;right:20px;width:clamp(76px,18vw,160px);height:auto;color:#fff;pointer-events:none;user-select:none" fill="none" stroke="currentColor" stroke-linecap="round"><circle cx="27" cy="27" r="23" stroke-width="3.5"/><circle cx="27" cy="27" r="18.5" stroke-width="1"/><path d="M44 44 59 59" stroke-width="7"/><circle cx="27" cy="35" r="2.5" fill="currentColor" stroke="none"/><path d="M21.5 29.5a8 8 0 0 1 11 0M17.5 24.5a14 14 0 0 1 19 0M14.5 19.5a19 19 0 0 1 8-5" stroke-width="2.5"/></svg><h1 style="padding-right:clamp(88px,20vw,180px)">OSINT Casewatch</h1><p style="padding-right:clamp(88px,20vw,180px)">Phone tracking, social media and photo search tools for law enforcement, with related legal developments.</p>
 <p class="note" style="padding-right:clamp(0px,20vw,180px)">A listing is not an endorsement. Confirm legal authority, agency policy, platform terms, data handling and accuracy before use.</p></header>
 <div class="row views" role="group" aria-label="View">{buttons}</div>
 <section id="about" style="margin-top:24px" hidden><h2>About OSINT Casewatch</h2>
-<p>OSINT Casewatch is a directory of phone tracking, phone lookup and social media collection tools that may support law enforcement investigations. It also follows legal developments that affect how those tools can be used.</p>
+<p>OSINT Casewatch is a directory of phone tracking, phone lookup, social media collection and photo search tools that may support law enforcement investigations. It also follows legal developments that affect how those tools can be used.</p>
 <h2 style="margin-top:18px">How it helps</h2>
 <p>Finding the right tool can take hours of searching across vendor sites, code repositories and news. Casewatch puts them in one place so you can:</p>
-<ul><li style="display:list-item;padding:0;border:0">Browse by need: phone, social media or live collection</li>
+<ul><li style="display:list-item;padding:0;border:0">Browse by need: phone, social media, photo search or live collection</li>
 <li style="display:list-item;padding:0;border:0">See which options are free, freemium or paid</li>
 <li style="display:list-item;padding:0;border:0">Search by name, category or description</li>
 <li style="display:list-item;padding:0;border:0">See where information comes from, with source labels and links</li>
@@ -241,7 +253,7 @@ def build():
 <h2 style="margin-top:18px">How information is gathered</h2>
 <p>OSINT Casewatch is a directory. It does not track phones, scrape social media or collect information about any person.</p>
 <h3>Where listings come from</h3>
-<ul class="plain"><li>A daily automated check of GitHub for new releases of selected tools and for new, related projects</li><li>Weekly AI-assisted web research for phone and social media tools</li><li>Vendor websites, code repositories, news and research reports</li></ul>
+<ul class="plain"><li>A daily automated check of GitHub for new releases of selected tools and for new, related projects</li><li>Weekly AI-assisted web research for phone, social media and photo search tools</li><li>Vendor websites, code repositories, news and research reports</li></ul>
 <p>New finds are reviewed by the site's maintainer before they are added. Descriptions may be drafted with AI assistance.</p>
 <h3>Source labels</h3>
 <ul class="plain"><li><strong>Official source:</strong> taken from the provider's or publisher's own page or repository</li><li><strong>Vendor claim:</strong> the company's own description of its product, not independently confirmed</li><li><strong>Third-party report:</strong> from news, research or another outside source</li><li><strong>Reviewed by maintainer:</strong> approved through the site's review queue</li></ul>
@@ -249,7 +261,7 @@ def build():
 <h2 style="margin-top:18px">Please note</h2>
 <p>Casewatch is independently run and is not an official government or law enforcement website. A listing is not an endorsement, and not every entry has been tested or verified. Some tools are limited to vetted or authorized users. Before using any tool, confirm your legal authority, agency policy, platform terms and the accuracy of results.</p></section>
 <section id="subscribe" style="margin-top:24px" hidden><h2>Get new tools by email</h2>{signup}{privacy}</section>
-<section id="compare" style="margin-top:24px" hidden><h2>Compare phone and social media tools</h2>
+<section id="compare" style="margin-top:24px" hidden><h2>Compare phone, social media and photo tools</h2>
 <p class="muted">From vendor pages, code repositories and news reports. Confirm price and eligibility with the provider. On a small screen, swipe the table sideways.</p>{tables}</section>
 <div id="list-area">
 <div class="row" style="margin-top:8px"><input id="q" type="search" placeholder="Search name, category or description" aria-label="Search"></div>
@@ -259,7 +271,7 @@ def build():
 <script>
 const btns=[...document.querySelectorAll("button[data-view]")],prices=[...document.querySelectorAll("button[data-price]")],q=document.getElementById("q"),li=[...document.querySelectorAll("ol li")];
 let view="focus",price="";
-function f(){{const s=view==="subscribe",a=view==="about",c=view==="compare";document.getElementById("compare").hidden=!c;document.getElementById("subscribe").hidden=!s;document.getElementById("about").hidden=!a;document.getElementById("list-area").hidden=s||a||c;let n=0;for(const x of li){{const d=x.dataset;const inView=view==="script"?d.script==="Yes":d.script!=="Yes"&&(!view||(view==="focus"?d.focus!=="":view==="phone"||view==="social"?d.focus.includes(view):view==="live"?d.live==="Yes":d.section===view));const ok=inView&&(!price||d.price===price)&&x.textContent.toLowerCase().includes(q.value.toLowerCase());x.hidden=!ok;if(ok)n++}}
+function f(){{const s=view==="subscribe",a=view==="about",c=view==="compare";document.getElementById("compare").hidden=!c;document.getElementById("subscribe").hidden=!s;document.getElementById("about").hidden=!a;document.getElementById("list-area").hidden=s||a||c;let n=0;for(const x of li){{const d=x.dataset;const inView=view==="script"?d.script==="Yes":d.script!=="Yes"&&(!view||(view==="focus"?/phone|social/.test(d.focus):view==="phone"||view==="social"||view==="image"?d.focus.includes(view):view==="live"?d.live==="Yes":d.section===view));const ok=inView&&(!price||d.price===price)&&x.textContent.toLowerCase().includes(q.value.toLowerCase());x.hidden=!ok;if(ok)n++}}
 document.getElementById("script-note").hidden=view!=="script";for(const b of btns)b.setAttribute("aria-pressed",b.dataset.view===view);for(const b of prices)b.setAttribute("aria-pressed",b.dataset.price===price);document.getElementById("count").textContent=n+" of "+li.filter(x=>(x.dataset.script==="Yes")===(view==="script")).length+" entries, newest first"}}
 for(const b of btns)b.onclick=()=>{{view=b.dataset.view;f()}};for(const b of prices)b.onclick=()=>{{price=b.dataset.price;f()}};q.oninput=f;f();
 </script></body></html>"""
