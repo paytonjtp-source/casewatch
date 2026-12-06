@@ -1,0 +1,133 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>OSINT Casewatch</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono&display=swap">
+<style>
+/* Layout: masthead, filter bar, one dated log of entries, editor form below */
+:root{--bg:#f3f5f8;--panel:#fff;--fg:#151d2b;--muted:#566175;--line:#d3d9e3;--accent:#1f4e9c;--on:#fff;--free:#17694a;--paid:#8a4b0f;
+--head:"Barlow Condensed","Arial Narrow",sans-serif;--body:"IBM Plex Sans",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1420;--panel:#171e2d;--fg:#e6eaf2;--muted:#9aa5ba;--line:#2c364a;--accent:#85aef5;--on:#0f1420;--free:#6fd0a8;--paid:#e6ab6b;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1420;--panel:#171e2d;--fg:#e6eaf2;--muted:#9aa5ba;--line:#2c364a;--accent:#85aef5;--on:#0f1420;--free:#6fd0a8;--paid:#e6ab6b;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:15px/1.55 var(--body)}
+main{max-width:920px;margin:0 auto;padding-block:28px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1{font:700 2.6rem/1 var(--head);margin:0;text-transform:uppercase;letter-spacing:.02em}
+h2{font:600 1.35rem/1.2 var(--head);margin:0;overflow-wrap:anywhere}
+p{margin:6px 0;max-width:70ch}.muted{color:var(--muted)}
+header{border-bottom:3px solid var(--fg);padding-bottom:12px;margin-bottom:16px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button,input,select,textarea{font:inherit;color:var(--fg);background:var(--panel);border:1px solid var(--line);border-radius:3px;padding:7px 11px;min-width:0}
+button{cursor:pointer}button[aria-pressed="true"],button.primary{background:var(--accent);border-color:var(--accent);color:var(--on)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#q{flex:1 1 220px}
+#count{margin:14px 0 6px;font:13px var(--mono)}
+ol{list-style:none;margin:0;padding:0;background:var(--panel);border:1px solid var(--line)}
+li{display:grid;grid-template-columns:130px minmax(0,1fr);gap:16px;padding:16px;border-top:1px solid var(--line)}
+li:first-child{border-top:0}
+.when{font:12px/1.5 var(--mono);color:var(--muted)}
+.tags{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;font-weight:600;margin-top:6px}
+.Free,.Freemium{color:var(--free)}.Paid{color:var(--paid)}
+a{color:var(--accent);overflow-wrap:anywhere}
+li button{font-size:12px;padding:2px 8px}
+form{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin-top:12px}
+label{display:grid;gap:3px;font-size:12px;font-weight:600;min-width:0}.wide{grid-column:1/-1}
+#editor{margin-top:28px}
+@media (max-width:560px){li{grid-template-columns:1fr;gap:4px}h1{font-size:2.1rem}}
+</style>
+<main>
+<header>
+<h1>OSINT Casewatch</h1>
+<p>Phone tracking, social media, messaging app and business records tools for law enforcement, free and paid. Investigations, provider legal-process guides and legal developments are tracked too.</p>
+<p class="muted">A listing is not an endorsement. Confirm legal authority, agency policy, platform terms, data handling and accuracy before using any tool on a case.</p>
+</header>
+<div class="row" id="sections" role="group" aria-label="Section"></div>
+<div class="row" style="margin-top:8px">
+<input id="q" type="search" placeholder="Search name, category or description" aria-label="Search">
+<select id="price" aria-label="Price"><option value="">Any price</option><option>Free</option><option>Freemium</option><option>Paid</option></select>
+<select id="basis" aria-label="Source type"><option value="">Any source type</option><option>Official source</option><option>Third-party report</option><option>Vendor claim</option><option>Unvetted listing</option></select>
+</div>
+<div id="count" class="muted" aria-live="polite">Loading entries…</div>
+<ol id="list"></ol>
+<section id="editor" hidden>
+<h2 id="formTitle">Add an entry</h2>
+<form id="form">
+<label>Name<input id="f-name" required maxlength="140"></label>
+<label>Section<select id="f-section"><option value="tool">Tool</option><option value="case">Investigation</option><option value="legal">Legal</option></select></label>
+<label>Price<select id="f-pricing"><option value="">Not applicable</option><option>Free</option><option>Freemium</option><option>Paid</option></select></label>
+<label>Live collection<select id="f-live"><option value="">No</option><option>Yes</option></select></label>
+<label>Category<input id="f-category" maxlength="60"></label>
+<label>Date<input id="f-date" type="date"></label>
+<label>What the date means<input id="f-dateLabel" placeholder="Released, Announced, Listed" maxlength="40"></label>
+<label>Source type<select id="f-basis"><option>Official source</option><option>Third-party report</option><option>Vendor claim</option><option>Unvetted listing</option></select></label>
+<label>Link (https)<input id="f-url" type="url" pattern="https://.*"></label>
+<label class="wide">Description<textarea id="f-summary" rows="3" required maxlength="900"></textarea></label>
+<div class="row wide"><button class="primary" type="submit">Save entry</button><button type="button" id="cancel">Clear</button><span id="msg" role="status"></span></div>
+</form>
+</section>
+</main>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const F=["name","section","pricing","category","date","dateLabel","basis","url","summary","live"];
+let items=[],section="focus",db=null,canEdit=false,editing=null,arming=null;
+const el=(t,text,cls)=>{const e=document.createElement(t);if(text)e.textContent=text;if(cls)e.className=cls;return e};
+[["focus","Phone and social"],["phone","Phone"],["social","Social media"],["messaging","Messaging"],["business","Business"],["live","Live collection"],["","All"],["tool","Tools"],["case","Investigations"],["legal","Legal"]].forEach(([v,n])=>{
+  const b=el("button",n);b.type="button";b.setAttribute("aria-pressed",v===section);
+  b.onclick=()=>{section=v;[...$("sections").children].forEach(c=>c.setAttribute("aria-pressed",c===b));render()};
+  $("sections").append(b)});
+function focus(i){
+  const c=(i.category||"").toLowerCase(),t=[];
+  if(["messag","telegram","discord"].some(w=>c.includes(w)))t.push("messaging");
+  if(["corporate","business","sanction","offshore","beneficial"].some(w=>c.includes(w)))t.push("business");
+  if(i.section!=="tool")return t.join(" ");
+  if(c.includes("phone")||i.name==="Whooster")t.push("phone");
+  if(["social","telegram","username"].some(w=>c.includes(w))||["ShadowDragon Horizon Monitor","PenLink Tangles","Fivecast ONYX"].includes(i.name))t.push("social");
+  return t.join(" ");
+}
+function render(){
+  const q=$("q").value.trim().toLowerCase(),p=$("price").value,s=$("basis").value;
+  const shown=items.filter(i=>(!section||(section==="focus"?/phone|social/.test(focus(i)):["phone","social","messaging","business"].includes(section)?focus(i).split(" ").includes(section):section==="live"?i.live==="Yes":i.section===section))&&(!p||i.pricing===p)&&(!s||i.basis===s)&&(!q||[i.name,i.category,i.summary].join(" ").toLowerCase().includes(q)))
+    .sort((a,b)=>String(b.date||"").localeCompare(String(a.date||""))||String(a.name).localeCompare(String(b.name)));
+  $("count").textContent=items.length?`${shown.length} of ${items.length} entries, newest first`:"No entries yet.";
+  $("list").hidden=!shown.length;
+  $("list").replaceChildren(...shown.map(i=>{
+    const li=el("li"),w=el("div","","when"),m=el("div");m.style.minWidth=0;
+    w.append(el("div",i.dateLabel||(i.date?"Dated":"Established")),el("div",i.date||""));
+    const t=el("div","","tags");
+    t.append(el("span",{tool:"Tool",case:"Investigation",legal:"Legal"}[i.section]||""));
+    if(i.pricing)t.append(el("span",i.pricing,["Free","Freemium","Paid"].includes(i.pricing)?i.pricing:""));
+    if(i.live==="Yes")t.append(el("span","Live collection"));
+    t.append(el("span",i.category,"muted"),el("span",i.basis,"muted"));
+    m.append(el("h2",i.name),t,el("p",i.summary));
+    const r=el("div","","row");
+    if(/^https:\/\//.test(i.url||"")){const a=el("a","Open source page");a.href=i.url;a.target="_blank";a.rel="noopener noreferrer";r.append(a)}
+    if(canEdit){
+      const e=el("button","Edit");e.onclick=()=>{editing=i.id;F.forEach(k=>$("f-"+k).value=i[k]||"");$("formTitle").textContent="Edit entry";$("editor").scrollIntoView()};
+      const d=el("button",arming===i.id?"Confirm delete":"Delete");
+      d.onclick=async()=>{if(arming!==i.id){arming=i.id;render();return}arming=null;
+        try{await db.doc("entries/"+i.id).delete()}catch(x){$("msg").textContent="Delete failed. Try again."}};
+      r.append(e,d)}
+    m.append(r);li.append(w,m);return li}));
+}
+function reset(){editing=null;$("form").reset();$("formTitle").textContent="Add an entry"}
+$("cancel").onclick=()=>{reset();$("msg").textContent=""};
+$("form").onsubmit=async ev=>{ev.preventDefault();
+  const o={};F.forEach(k=>o[k]=$("f-"+k).value.trim());
+  const id=editing||"e"+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+  try{await db.doc("entries/"+id).set(o);reset();$("msg").textContent="Saved."}
+  catch(x){$("msg").textContent="Save failed. You may not have edit access."}};
+["q","price","basis"].forEach(id=>$(id).addEventListener("input",render));
+const fail=t=>{$("count").textContent=t};
+(async()=>{
+  $("list").hidden=true;
+  try{
+    const r=await fetch("entries.json",{cache:"no-store"});
+    if(!r.ok)throw new Error("HTTP "+r.status);
+    const data=await r.json();
+    if(!Array.isArray(data))throw new Error("entries.json must be a list [ ... ]");
+    items=data.map((d,n)=>({...d,id:d.id||"e"+n}));
+    render();
+  }catch(x){fail("Could not load entries.json: "+x.message)}
+})();
+})();
+</script>
+
+</body></html>
