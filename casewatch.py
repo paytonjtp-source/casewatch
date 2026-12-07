@@ -123,9 +123,9 @@ def email():
 def focus(t):
     """phone / social / messaging / business tags, from the category, plus a few tools whose category does not say so."""
     c = (t.get("category") or "").lower(); n = t.get("name") or ""; tags = []
+    if t.get("section") != "tool": return ""  # legal guides and rules appear only under Legal
     if any(w in c for w in ("messag", "telegram", "discord")): tags.append("messaging")
     if any(w in c for w in ("corporate", "business", "sanction", "offshore", "beneficial")): tags.append("business")
-    if t.get("section") != "tool": return " ".join(tags)
     if "phone" in c or n == "Whooster": tags.append("phone")
     if any(w in c for w in ("social", "telegram", "username")) or n in ("ShadowDragon Horizon Monitor", "PenLink Tangles", "Fivecast ONYX"):
         tags.append("social")
@@ -224,7 +224,7 @@ def build():
         signup = f'<p>Email alerts are by invitation. Ask {e(CFG["contact"])} to add you.</p>'
     tables = ""
     for kind, title in (("phone", "Phone tools"), ("social", "Social media tools"), ("image", "Photo and image tools"),
-                        ("messaging", "Messaging app tools and provider guides"), ("business", "Business records tools")):
+                        ("messaging", "Messaging app tools"), ("business", "Business records tools")):
         body = "".join(row for _, row in sorted(compare[kind]))
         tables += (f'<h3>{title}</h3><div class="scroll" tabindex="0"><table><thead><tr><th>Tool</th><th>Price</th><th>What it finds or collects</th>'
                    f'<th>Who can get access</th><th>Source and last check</th></tr></thead><tbody>{body}</tbody></table></div>')
